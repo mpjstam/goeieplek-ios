@@ -7,6 +7,7 @@ final class Collection: Hashable {
   var id: String = UUID().uuidString
   var name: String = ""
   var notes: String = ""
+  var sortOrder: Int = 0
   var createdAt: Date = Date.now
   var updatedAt: Date = Date.now
 
@@ -16,12 +17,14 @@ final class Collection: Hashable {
     id: String = UUID().uuidString,
     name: String,
     notes: String = "",
+    sortOrder: Int = 0,
     createdAt: Date = .now,
     updatedAt: Date = .now
   ) {
     self.id = id
     self.name = name
     self.notes = notes
+    self.sortOrder = sortOrder
     self.createdAt = createdAt
     self.updatedAt = updatedAt
   }

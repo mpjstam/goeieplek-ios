@@ -19,6 +19,7 @@ struct LibraryView: View {
   @State private var showingHelp = false
   @State private var navigationPath: [NavigationDestination] = []
   @State private var collectionPendingDeletion: Collection?
+  @State private var isEditingCollections = false
   @State private var showingImporter = false
   @State private var importErrorMessage: String?
 
@@ -101,6 +102,15 @@ struct LibraryView: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 10) {
       HStack(spacing: 20) {
+        if isEditingCollections || (viewModel?.collections.count ?? 0) > 1 {
+          Button {
+            isEditingCollections.toggle()
+          } label: {
+            Text(isEditingCollections ? "Gereed" : "Bewerken")
+              .font(AtlasFont.body)
+          }
+        }
+
         Spacer()
         Button { showingHelp = true } label: {
           Image(systemName: "questionmark.circle")
@@ -184,6 +194,7 @@ struct LibraryView: View {
           collectionRow(collection)
         }
         .buttonStyle(.plain)
+        .disabled(isEditingCollections)
         .listRowInsets(EdgeInsets())
         .listRowSeparator(.hidden)
         .listRowBackground(AtlasColor.background)
@@ -196,10 +207,18 @@ struct LibraryView: View {
           .accessibilityLabel("Verwijder \(collection.name)")
         }
       }
+      .onMove { offsets, destination in
+        viewModel?.moveCollections(fromOffsets: offsets, toOffset: destination)
+      }
+      .onDelete { offsets in
+        guard let collection = offsets.first.map({ collections[$0] }) else { return }
+        collectionPendingDeletion = collection
+      }
     }
     .listStyle(.plain)
     .scrollContentBackground(.hidden)
     .environment(\.defaultMinListRowHeight, 0)
+    .environment(\.editMode, .constant(isEditingCollections ? .active : .inactive))
   }
 
   private func collectionRow(_ collection: Collection) -> some View {

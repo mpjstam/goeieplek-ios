@@ -31,5 +31,8 @@ struct AtlasApp: App {
 
     let categoriesRepository = CategoriesRepository(modelContext: modelContainer.mainContext)
     try? categoriesRepository.seedDefaultsIfNeeded()
+
+    let collectionsRepository = CollectionsRepository(modelContext: modelContainer.mainContext)
+    try? collectionsRepository.backfillSortOrderIfNeeded()
   }
 }

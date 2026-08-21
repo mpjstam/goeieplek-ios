@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Observation
+import SwiftUI
 import UIKit
 
 @Observable
@@ -54,6 +55,17 @@ class CollectionsViewModel {
     do {
       _ = try repository.createCollection(name: name, notes: notes)
       loadCollections()
+    } catch {
+      self.error = error.localizedDescription
+    }
+  }
+
+  /// Applies the move optimistically to `collections` (no flicker waiting on
+  /// a re-fetch), then persists the new order.
+  func moveCollections(fromOffsets offsets: IndexSet, toOffset destination: Int) {
+    collections.move(fromOffsets: offsets, toOffset: destination)
+    do {
+      try repository.reorderCollections(collections)
     } catch {
       self.error = error.localizedDescription
     }

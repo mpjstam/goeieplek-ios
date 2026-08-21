@@ -10,15 +10,42 @@ class CollectionsRepository {
 
   func fetchCollections() throws -> [Collection] {
     var descriptor = FetchDescriptor<Collection>()
-    descriptor.sortBy = [SortDescriptor(\.createdAt, order: .reverse)]
+    descriptor.sortBy = [SortDescriptor(\.sortOrder)]
     return try modelContext.fetch(descriptor)
   }
 
   func createCollection(name: String, notes: String = "") throws -> Collection {
-    let collection = Collection(name: name, notes: notes)
+    let maxOrder = try fetchCollections().map(\.sortOrder).max() ?? -1
+    let collection = Collection(name: name, notes: notes, sortOrder: maxOrder + 1)
     modelContext.insert(collection)
     try modelContext.save()
     return collection
+  }
+
+  /// Persists a new manual order — `collections` is the full list, already
+  /// reordered by the caller (`Array.move(fromOffsets:toOffset:)`, the same
+  /// helper `List.onMove` is built around).
+  func reorderCollections(_ collections: [Collection]) throws {
+    for (index, collection) in collections.enumerated() {
+      collection.sortOrder = index
+    }
+    try modelContext.save()
+  }
+
+  /// One-time migration: installs from before `sortOrder` existed have every
+  /// collection defaulted to `0`, which only ever happens to *all* of them at
+  /// once here (reordering never produces that state for more than one row).
+  /// Assigns order matching the old newest-first display so the migration is
+  /// invisible instead of shuffling an existing library.
+  func backfillSortOrderIfNeeded() throws {
+    var descriptor = FetchDescriptor<Collection>()
+    descriptor.sortBy = [SortDescriptor(\.createdAt, order: .reverse)]
+    let collections = try modelContext.fetch(descriptor)
+    guard collections.count > 1, collections.allSatisfy({ $0.sortOrder == 0 }) else { return }
+    for (index, collection) in collections.enumerated() {
+      collection.sortOrder = index
+    }
+    try modelContext.save()
   }
 
   /// Trims `rawName` and validates it before creating — `nil` means "nothing
