@@ -138,7 +138,7 @@ struct LibraryView: View {
           ShareLink(
             "Back-up van alle collecties…",
             item: SharedLibrary(viewModel?.collections ?? []),
-            preview: SharePreview("Goeieplek back-up")
+            preview: SharePreview("Dearplace back-up")
           )
           .disabled(viewModel?.collections.isEmpty ?? true)
         } label: {
@@ -153,7 +153,7 @@ struct LibraryView: View {
         AtlasMark(style: .icon)
           .frame(width: 28, height: 28)
           .accessibilityHidden(true)
-        Text("Goeieplek")
+        Text("Dearplace")
           .font(AtlasFont.wordmark)
           .foregroundStyle(AtlasColor.text)
       }
@@ -271,16 +271,16 @@ struct LibraryView: View {
     guard let collection = collectionPendingDeletion else { return "" }
     let count = collection.places.count
     if count == 0 {
-      return "“\(collection.name)” verwijderen?"
+      return String(localized: "“\(collection.name)” verwijderen?")
     }
-    let placeWord = count == 1 ? "plek" : "plekken"
-    return "“\(collection.name)” en de \(count) \(placeWord) erin verwijderen? Dit kan niet ongedaan gemaakt worden."
+    return String(localized: "“\(collection.name)” en de \(placeCount(count)) erin verwijderen? Dit kan niet ongedaan gemaakt worden.")
   }
 
-  /// `AtlasTag` takes a plain `String`, so the `^[…](inflect:)` markup would render
-  /// literally — the pluralisation is done here instead.
+  /// `AtlasTag` takes a plain `String`, so this can't use `Text`'s automatic grammar
+  /// agreement (`^[…](inflect:)`) — the pluralisation instead comes from marking this
+  /// extracted string "Vary by Plural" in `Localizable.xcstrings`.
   private func placeCount(_ count: Int) -> String {
-    count == 1 ? "1 plek" : "\(count) plekken"
+    String(localized: "\(count) plekken")
   }
 
   private var emptyState: some View {

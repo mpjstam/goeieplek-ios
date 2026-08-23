@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Goeieplek mark: a heart fused into a single pin-point shape, wrapped by a
+/// The Dearplace mark: a heart fused into a single pin-point shape, wrapped by a
 /// small rainbow ring. Path geometry is transcribed directly from the design's
 /// exported SVGs (not hand-drawn) so the curves match exactly — `.splash` from
 /// `Splash.svg`, `.icon` from `home.svg` (a distinct, independently-drawn shape

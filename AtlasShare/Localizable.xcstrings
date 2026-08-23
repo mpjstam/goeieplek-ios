@@ -1,0 +1,86 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "Kon de gedeelde opslag van Dearplace niet bereiken.\n(App Group niet beschikbaar)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach Dearplace's shared storage.\n(App Group unavailable)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kon de gedeelde opslag van Dearplace niet bereiken.\n(App Group niet beschikbaar)"
+          }
+        }
+      }
+    },
+    "Kon die link niet lezen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read that link."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kon die link niet lezen."
+          }
+        }
+      }
+    },
+    "Kon die link niet opslaan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save that link."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kon die link niet opslaan."
+          }
+        }
+      }
+    },
+    "Opgeslagen in Dearplace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Dearplace"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen in Dearplace"
+          }
+        }
+      }
+    },
+    "Opslaan in Dearplace…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving to Dearplace…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opslaan in Dearplace…"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

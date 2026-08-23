@@ -50,7 +50,7 @@ struct SplashView: View {
     }
     .ignoresSafeArea()
     .accessibilityElement(children: .combine)
-    .accessibilityLabel("Goeieplek")
+    .accessibilityLabel("Dearplace")
     .onAppear {
       withAnimation(.easeOut(duration: 0.3)) {
         isVisible = true

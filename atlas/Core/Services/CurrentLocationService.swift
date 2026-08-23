@@ -9,9 +9,9 @@ enum LocationError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .permissionDenied:
-      return "Locatietoegang staat uit voor Goeieplek. Zet dit aan in Instellingen om je huidige locatie te gebruiken."
+      return String(localized: "Locatietoegang staat uit voor Dearplace. Zet dit aan in Instellingen om je huidige locatie te gebruiken.")
     case .unavailable:
-      return "Kon je locatie niet bepalen. Probeer het over een moment opnieuw."
+      return String(localized: "Kon je locatie niet bepalen. Probeer het over een moment opnieuw.")
     }
   }
 }

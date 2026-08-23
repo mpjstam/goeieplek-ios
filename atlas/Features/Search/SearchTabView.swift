@@ -464,13 +464,13 @@ struct SearchTabView: View {
     pillButton("Nieuwe collectie", accessibilityLabel: "Maak een collectie aan en voeg deze plek toe", action: action)
   }
 
-  private func pillButton(_ title: String, accessibilityLabel: String, action: @escaping () -> Void) -> some View {
+  private func pillButton(_ title: LocalizedStringKey, accessibilityLabel: LocalizedStringKey, action: @escaping () -> Void) -> some View {
     Button(action: action) { pillLabel(title) }
       .buttonStyle(.plain)
       .accessibilityLabel(accessibilityLabel)
   }
 
-  private func pillLabel(_ title: String) -> some View {
+  private func pillLabel(_ title: LocalizedStringKey) -> some View {
     Text(title)
       .font(AtlasFont.rowAction)
       .foregroundStyle(AtlasColor.background)

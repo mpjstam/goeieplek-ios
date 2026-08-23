@@ -32,7 +32,7 @@ struct CollectionDetailView: View {
         Menu {
           ShareLink("Deel als tekst", item: shareText)
           ShareLink(
-            "Deel als Goeieplek-bestand",
+            "Deel als Dearplace-bestand",
             item: SharedCollection(collection),
             preview: SharePreview(collection.name)
           )
@@ -239,7 +239,7 @@ struct CollectionDetailView: View {
     }
 
     if collection.places.isEmpty {
-      lines.append("\nNog geen plekken.")
+      lines.append(String(localized: "\nNog geen plekken."))
     } else {
       for place in collection.places {
         lines.append("")
@@ -252,7 +252,7 @@ struct CollectionDetailView: View {
       }
     }
 
-    lines.append("\nGedeeld vanuit Goeieplek")
+    lines.append(String(localized: "\nGedeeld vanuit Dearplace"))
     return lines.joined(separator: "\n")
   }
 }

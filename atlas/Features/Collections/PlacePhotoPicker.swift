@@ -54,7 +54,9 @@ struct PlacePhotoPicker: View {
   }
 
   private var label: String {
-    photoDatas.isEmpty ? "Foto" : "Foto's (\(photoDatas.count)/\(Photo.maxPerPlace))"
+    photoDatas.isEmpty
+      ? String(localized: "Foto")
+      : String(localized: "Foto's (\(photoDatas.count)/\(Photo.maxPerPlace))")
   }
 
   private func thumbnail(_ data: Data, index: Int) -> some View {

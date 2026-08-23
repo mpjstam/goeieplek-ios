@@ -45,7 +45,7 @@ final class ShareViewController: UIViewController {
 
     spinner.startAnimating()
 
-    statusLabel.text = "Opslaan in Goeieplek…"
+    statusLabel.text = String(localized: "Opslaan in Dearplace…")
     statusLabel.font = .preferredFont(forTextStyle: .body)
     statusLabel.textColor = .label
     statusLabel.textAlignment = .center
@@ -77,22 +77,22 @@ final class ShareViewController: UIViewController {
         guard let self else { return }
         print("[AtlasShare] extracted shared text: \(shared ?? "nil")")
         guard let shared else {
-          self.finish(showing: "Kon die link niet lezen.")
+          self.finish(showing: String(localized: "Kon die link niet lezen."))
           return
         }
         let outcome = self.persist(shared)
         print("[AtlasShare] persist outcome: \(outcome)")
         switch outcome {
         case .success:
-          self.finish(showing: "Opgeslagen in Goeieplek")
+          self.finish(showing: String(localized: "Opgeslagen in Dearplace"))
         case .containerUnavailable:
           // `containerURL(forSecurityApplicationGroupIdentifier:)` returned nil —
           // the App Group entitlement itself isn't being granted to this process,
           // regardless of which API is used to write into it. Say so plainly rather
           // than silently completing as if it worked.
-          self.finish(showing: "Kon de gedeelde opslag van Goeieplek niet bereiken.\n(App Group niet beschikbaar)")
+          self.finish(showing: String(localized: "Kon de gedeelde opslag van Dearplace niet bereiken.\n(App Group niet beschikbaar)"))
         case .writeFailed:
-          self.finish(showing: "Kon die link niet opslaan.")
+          self.finish(showing: String(localized: "Kon die link niet opslaan."))
         }
       }
     }

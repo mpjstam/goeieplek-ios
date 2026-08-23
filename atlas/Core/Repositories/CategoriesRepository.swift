@@ -8,9 +8,9 @@ enum CategoryError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .cannotDeleteLastCategory:
-      return "Je hebt minstens één categorie nodig."
+      return String(localized: "Je hebt minstens één categorie nodig.")
     case .duplicateName:
-      return "Er bestaat al een categorie met die naam."
+      return String(localized: "Er bestaat al een categorie met die naam.")
     }
   }
 }

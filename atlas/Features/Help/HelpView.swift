@@ -64,7 +64,7 @@ struct HelpView: View {
       point("Zoeken terwijl je typt", "In de Search-tab — suggesties verschijnen live.")
       point("Huidige locatie", "\"Gebruik huidige locatie\" voegt toe waar je nu staat.")
       point("Plakken vanuit Maps", "Kopieer een link uit Apple of Google Maps, tik \"Plak vanuit Maps\".")
-      point("Delen vanuit Maps-apps", "Deel-icoon in Maps → Goeieplek. Staat klaar in een bannertje bij de volgende keer openen.")
+      point("Delen vanuit Maps-apps", "Deel-icoon in Maps → Dearplace. Staat klaar in een bannertje bij de volgende keer openen.")
       point("Nog geen collectie?", "Tik \"Nieuwe collectie\" direct in het zoekresultaat — wordt ter plekke aangemaakt en de plek erin bewaard.")
     }
   }
@@ -106,14 +106,14 @@ struct HelpView: View {
   private var backupSection: some View {
     section(title: "Back-up, herstel & delen") {
       point("Hele bibliotheek", "Collecties → + → Back-up van alle collecties… Terugzetten via + → Importeer….")
-      point("Eén collectie delen", "Deel-icoon op de collectiepagina: als tekst (leesbare lijst met Maps-links) of als Goeieplek-bestand (volledig herimporteerbaar, met foto's).")
+      point("Eén collectie delen", "Deel-icoon op de collectiepagina: als tekst (leesbare lijst met Maps-links) of als Dearplace-bestand (volledig herimporteerbaar, met foto's).")
     }
   }
 
   // MARK: - Building blocks
 
   @ViewBuilder
-  private func section(title: String, @ViewBuilder content: () -> some View) -> some View {
+  private func section(title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
     VStack(alignment: .leading, spacing: AtlasSpacing.s) {
       Text(title)
         .font(AtlasFont.collectionRow)
@@ -126,7 +126,7 @@ struct HelpView: View {
     .padding(.vertical, AtlasSpacing.l)
   }
 
-  private func point(_ title: String, _ body: String) -> some View {
+  private func point(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
     VStack(alignment: .leading, spacing: 2) {
       Text(title)
         .font(AtlasFont.action)

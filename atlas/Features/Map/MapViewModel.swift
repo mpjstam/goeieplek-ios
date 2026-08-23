@@ -31,16 +31,15 @@ final class MapViewModel {
   }
 
   var filterLabel: String {
-    selectedCategory?.capitalized ?? "Alle categorieën"
+    selectedCategory?.capitalized ?? String(localized: "Alle categorieën")
   }
 
   var summary: String {
-    let count = visiblePlaces.count
-    return count == 1 ? "1 plek" : "\(count) plekken"
+    String(localized: "\(visiblePlaces.count) plekken")
   }
 
   var subtitle: String {
-    collectionCount == 1 ? "in 1 collectie" : "in \(collectionCount) collecties"
+    String(localized: "in \(collectionCount) collecties")
   }
 
   func load() {

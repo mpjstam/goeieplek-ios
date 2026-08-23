@@ -185,6 +185,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				nl,
 				Base,
 			);
 			mainGroup = 7F137ED5301A982B00EA4E5A;
@@ -373,7 +374,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = atlas/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Goeieplek;
+				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Atlas uses your location so you can quickly save the place you are currently at.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -421,7 +422,7 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = atlas/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Goeieplek;
+				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Atlas uses your location so you can quickly save the place you are currently at.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -464,7 +465,7 @@
 				DEVELOPMENT_TEAM = MSRHCDHW2R;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AtlasShare/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Goeieplek;
+				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -495,7 +496,7 @@
 				DEVELOPMENT_TEAM = MSRHCDHW2R;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AtlasShare/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Goeieplek;
+				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				LD_RUNPATH_SEARCH_PATHS = (

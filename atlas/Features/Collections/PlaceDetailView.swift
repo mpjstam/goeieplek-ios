@@ -177,7 +177,7 @@ struct PlaceDetailView: View {
     .padding(.top, AtlasSpacing.xl)
   }
 
-  private func coordinate(_ label: String, value: Double) -> some View {
+  private func coordinate(_ label: LocalizedStringKey, value: Double) -> some View {
     VStack(alignment: .leading, spacing: AtlasSpacing.xs) {
       Text(label).atlasMicroLabel()
       Text(String(format: "%.4f", value))
