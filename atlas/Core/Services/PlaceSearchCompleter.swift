@@ -23,8 +23,8 @@ enum PlaceSearchCompleterError: LocalizedError {
 
   var errorDescription: String? {
     switch self {
-    case .expiredSuggestion: "Deze suggestie is niet meer beschikbaar. Probeer opnieuw te zoeken."
-    case .noResult: "Kon geen locatie vinden voor deze suggestie."
+    case .expiredSuggestion: String(localized: "Deze suggestie is niet meer beschikbaar. Probeer opnieuw te zoeken.")
+    case .noResult: String(localized: "Kon geen locatie vinden voor deze suggestie.")
     }
   }
 }

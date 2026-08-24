@@ -3,7 +3,7 @@ import SwiftUI
 /// The design's search field: square, hairline-bordered, icon then text.
 struct AtlasSearchField: View {
   @Binding var text: String
-  var placeholder = "Zoek plekken"
+  var placeholder: LocalizedStringKey = "Zoek plekken"
   @FocusState.Binding var isFocused: Bool
 
   var body: some View {
@@ -158,7 +158,7 @@ struct PasteLocationRow: View {
 /// Centred placeholder used for the empty and no-results states.
 struct SearchPlaceholder: View {
   let systemImage: String
-  let message: String
+  let message: LocalizedStringKey
 
   var body: some View {
     VStack(spacing: AtlasSpacing.m) {

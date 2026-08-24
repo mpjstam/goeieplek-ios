@@ -11,15 +11,15 @@ enum MapsLinkError: LocalizedError {
   var errorDescription: String? {
     switch self {
     case .clipboardEmpty:
-      return "Kopieer eerst een locatielink vanuit Apple Maps of Google Maps en probeer het opnieuw."
+      return String(localized: "Kopieer eerst een locatielink vanuit Apple Maps of Google Maps en probeer het opnieuw.")
     case .unrecognizedLink:
-      return "Dat lijkt geen link van Apple Maps of Google Maps te zijn."
+      return String(localized: "Dat lijkt geen link van Apple Maps of Google Maps te zijn.")
     case .networkFailure:
-      return "Kon die link niet openen. Controleer je verbinding en probeer het opnieuw."
+      return String(localized: "Kon die link niet openen. Controleer je verbinding en probeer het opnieuw.")
     case .noCoordinatesFound:
-      return "Kon geen locatie vinden in die link."
+      return String(localized: "Kon geen locatie vinden in die link.")
     case .noPendingShare:
-      return "Kon geen gedeelde locatie vinden. Probeer opnieuw te delen."
+      return String(localized: "Kon geen gedeelde locatie vinden. Probeer opnieuw te delen.")
     }
   }
 }
