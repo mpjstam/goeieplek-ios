@@ -44,7 +44,8 @@ struct PlacePhotoPicker: View {
         var loaded: [Data] = []
         for item in newItems {
           if let data = try? await item.loadTransferable(type: Data.self) {
-            loaded.append(data)
+            let compressed = await Task.detached { PhotoCompression.downscaledJPEG(from: data) }.value
+            loaded.append(compressed)
           }
         }
         photoDatas.append(contentsOf: loaded.prefix(remainingSlots))
