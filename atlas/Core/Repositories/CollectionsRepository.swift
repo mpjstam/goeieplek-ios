@@ -71,7 +71,7 @@ class CollectionsRepository {
   func addPlace(to collection: Collection, name: String, notes: String, latitude: Double, longitude: Double, category: String = "overig", photoDatas: [Data] = []) throws -> Place {
     let place = Place(name: name, notes: notes, latitude: latitude, longitude: longitude, category: category)
     place.collection = collection
-    collection.places.append(place)
+    collection.places = (collection.places ?? []) + [place]
     modelContext.insert(place)
     addPhotos(photoDatas, to: place)
     try modelContext.save()
@@ -83,10 +83,10 @@ class CollectionsRepository {
     place.notes = notes
     place.category = category
     place.updatedAt = .now
-    for photo in place.photos {
+    for photo in place.photos ?? [] {
       modelContext.delete(photo)
     }
-    place.photos.removeAll()
+    place.photos = []
     addPhotos(photoDatas, to: place)
     try modelContext.save()
   }
@@ -97,7 +97,7 @@ class CollectionsRepository {
     for (index, data) in photoDatas.prefix(Photo.maxPerPlace).enumerated() {
       let photo = Photo(data: data, sortOrder: index)
       photo.place = place
-      place.photos.append(photo)
+      place.photos = (place.photos ?? []) + [photo]
       modelContext.insert(photo)
     }
   }
@@ -109,9 +109,11 @@ class CollectionsRepository {
 
   func movePlace(_ place: Place, to newCollection: Collection) throws {
     guard place.collection?.id != newCollection.id else { return }
-    place.collection?.places.removeAll { $0.id == place.id }
+    if let oldCollection = place.collection {
+      oldCollection.places = (oldCollection.places ?? []).filter { $0.id != place.id }
+    }
     place.collection = newCollection
-    newCollection.places.append(place)
+    newCollection.places = (newCollection.places ?? []) + [place]
     place.updatedAt = .now
     try modelContext.save()
   }

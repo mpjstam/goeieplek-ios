@@ -245,7 +245,7 @@ struct LibraryView: View {
               .multilineTextAlignment(.leading)
           }
 
-          AtlasTag(text: placeCount(collection.places.count), style: .outline)
+          AtlasTag(text: placeCount(collection.places?.count ?? 0), style: .outline)
             .padding(.top, 2)
         }
       }
@@ -269,7 +269,7 @@ struct LibraryView: View {
 
   private var deletionMessage: String {
     guard let collection = collectionPendingDeletion else { return "" }
-    let count = collection.places.count
+    let count = collection.places?.count ?? 0
     if count == 0 {
       return String(localized: "“\(collection.name)” verwijderen?")
     }

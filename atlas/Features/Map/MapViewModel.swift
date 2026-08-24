@@ -46,7 +46,7 @@ final class MapViewModel {
     do {
       let all = try collections.fetchCollections()
       collectionCount = all.count
-      places = all.flatMap(\.places)
+      places = all.flatMap { $0.places ?? [] }
       categories = try categoriesRepository.fetchCategories().map(\.name)
 
       // Drop a filter whose category has since been deleted or renamed.

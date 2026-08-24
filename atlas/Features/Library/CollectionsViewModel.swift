@@ -42,7 +42,7 @@ class CollectionsViewModel {
     if let cached = coverImageCache[collection.id] {
       return cached
     }
-    for place in collection.places {
+    for place in collection.places ?? [] {
       if let data = place.sortedPhotos.first?.data, let image = UIImage(data: data) {
         coverImageCache[collection.id] = image
         return image

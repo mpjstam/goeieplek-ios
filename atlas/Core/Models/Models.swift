@@ -11,7 +11,7 @@ final class Collection: Hashable {
   var createdAt: Date = Date.now
   var updatedAt: Date = Date.now
 
-  @Relationship(deleteRule: .cascade, inverse: \Place.collection) var places: [Place] = []
+  @Relationship(deleteRule: .cascade, inverse: \Place.collection) var places: [Place]? = []
 
   init(
     id: String = UUID().uuidString,
@@ -77,7 +77,7 @@ final class Place: Hashable {
   var createdAt: Date = Date.now
   var updatedAt: Date = Date.now
 
-  @Relationship(deleteRule: .cascade, inverse: \Photo.place) var photos: [Photo] = []
+  @Relationship(deleteRule: .cascade, inverse: \Photo.place) var photos: [Photo]? = []
   var collection: Collection?
 
   init(
@@ -106,7 +106,7 @@ final class Place: Hashable {
 
   /// Up to `Photo.maxPerPlace` photos, in display order.
   var sortedPhotos: [Photo] {
-    photos.sorted { $0.sortOrder < $1.sortOrder }
+    (photos ?? []).sorted { $0.sortOrder < $1.sortOrder }
   }
 
   func hash(into hasher: inout Hasher) {

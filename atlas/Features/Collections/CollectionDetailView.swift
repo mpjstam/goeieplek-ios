@@ -82,7 +82,7 @@ struct CollectionDetailView: View {
 
   @ViewBuilder
   private var content: some View {
-    if collection.places.isEmpty {
+    if (collection.places ?? []).isEmpty {
       emptyState
     } else {
       placesList
@@ -92,7 +92,7 @@ struct CollectionDetailView: View {
   private var placesList: some View {
     ScrollView {
       LazyVStack(spacing: 0) {
-        ForEach(collection.places) { place in
+        ForEach(collection.places ?? []) { place in
           Button {
             navigationPath.append(.place(place))
           } label: {
@@ -238,10 +238,10 @@ struct CollectionDetailView: View {
       lines.append(collection.notes)
     }
 
-    if collection.places.isEmpty {
+    if (collection.places ?? []).isEmpty {
       lines.append(String(localized: "\nNog geen plekken."))
     } else {
-      for place in collection.places {
+      for place in collection.places ?? [] {
         lines.append("")
         lines.append("• \(place.name) (\(place.category.capitalized))")
         if !place.notes.isEmpty {

@@ -44,7 +44,7 @@ extension SharedCollection {
     self.init(
       name: collection.name,
       notes: collection.notes,
-      places: collection.places.map(SharedPlace.init)
+      places: (collection.places ?? []).map(SharedPlace.init)
     )
   }
 }
