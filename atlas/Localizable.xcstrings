@@ -250,6 +250,22 @@
         }
       }
     },
+    "Bewaar een plek die je wilt onthouden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a place you'll want to remember."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar een plek die je wilt onthouden."
+          }
+        }
+      }
+    },
     "Bewaard": {
       "localizations": {
         "en": {
@@ -1066,6 +1082,22 @@
         }
       }
     },
+    "Jouw verhaal begint hier.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story starts here."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw verhaal begint hier."
+          }
+        }
+      }
+    },
     "KAART": {
       "localizations": {
         "en": {
@@ -1510,22 +1542,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen collectie?"
-          }
-        }
-      }
-    },
-    "Nog geen plekken": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No places yet"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nog geen plekken"
           }
         }
       }
@@ -2010,6 +2026,22 @@
         }
       }
     },
+    "Voeg een plek toe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a place"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg een plek toe"
+          }
+        }
+      }
+    },
     "Voeg toe": {
       "localizations": {
         "en": {
@@ -2150,22 +2182,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoek naar een plek"
-          }
-        }
-      }
-    },
-    "Zoek of voeg je eerste plek aan deze collectie toe": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search for or add your first place to this collection"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoek of voeg je eerste plek aan deze collectie toe"
           }
         }
       }

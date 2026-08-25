@@ -140,19 +140,37 @@ struct CollectionDetailView: View {
   }
 
   private var emptyState: some View {
-    VStack(spacing: AtlasSpacing.m) {
-      Image(systemName: "mappin")
-        .font(.system(size: 40))
-        .foregroundStyle(AtlasColor.neutral400)
-      Text("Nog geen plekken")
-        .font(AtlasFont.rowTitle)
-        .foregroundStyle(AtlasColor.text)
-      Text("Zoek of voeg je eerste plek aan deze collectie toe")
-        .font(AtlasFont.body)
-        .foregroundStyle(AtlasColor.textSecondary)
-        .multilineTextAlignment(.center)
-        .padding(.horizontal, AtlasSpacing.xl)
+    VStack(spacing: AtlasSpacing.xl) {
+      VStack(spacing: AtlasSpacing.s) {
+        Text("Jouw verhaal begint hier.")
+          .font(AtlasFont.rowTitle)
+          .foregroundStyle(AtlasColor.text)
+          .multilineTextAlignment(.center)
+        Text("Bewaar een plek die je wilt onthouden.")
+          .font(AtlasFont.body)
+          .foregroundStyle(AtlasColor.textSecondary)
+          .multilineTextAlignment(.center)
+      }
+
+      Button {
+        showingSearch = true
+      } label: {
+        Text("Voeg een plek toe")
+          .font(AtlasFont.action)
+          .foregroundStyle(.white)
+          .padding(.horizontal, AtlasSpacing.xl)
+          .padding(.vertical, AtlasSpacing.m)
+          .background(AtlasColor.tabBarActive, in: Capsule())
+          .overlay(
+            Capsule().strokeBorder(
+              AngularGradient(gradient: AtlasColor.rainbowRing, center: .center),
+              lineWidth: 2
+            )
+          )
+      }
+      .buttonStyle(.plain)
     }
+    .padding(.horizontal, AtlasSpacing.xl)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
