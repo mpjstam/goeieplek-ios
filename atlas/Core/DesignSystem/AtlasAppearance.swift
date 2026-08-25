@@ -30,10 +30,10 @@ enum AtlasAppearance {
         .foregroundColor: UIColor(AtlasColor.textInactive),
         .kern: 0.4
       ]
-      item.selected.iconColor = UIColor(AtlasColor.tabBarActive)
+      item.selected.iconColor = UIColor(AtlasColor.accent)
       item.selected.titleTextAttributes = [
         .font: label,
-        .foregroundColor: UIColor(AtlasColor.tabBarActive),
+        .foregroundColor: UIColor(AtlasColor.accent),
         .kern: 0.4
       ]
     }

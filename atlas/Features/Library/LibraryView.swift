@@ -304,7 +304,7 @@ struct LibraryView: View {
           .foregroundStyle(.white)
           .padding(.horizontal, AtlasSpacing.xl)
           .padding(.vertical, AtlasSpacing.m)
-          .background(AtlasColor.tabBarActive, in: Capsule())
+          .background(AtlasColor.accent, in: Capsule())
           .overlay(
             Capsule().strokeBorder(
               AngularGradient(gradient: AtlasColor.rainbowRing, center: .center),

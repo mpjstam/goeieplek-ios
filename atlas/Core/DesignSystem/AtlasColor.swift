@@ -14,7 +14,11 @@ enum AtlasColor {
   static let background = Color.dynamic(light: 0xF3F2F2, dark: 0x141312)
   static let surface = Color.dynamic(light: 0xEAE9E9, dark: 0x1F1E1D)
   static let text = Color.dynamic(light: 0x201E1D, dark: 0xF3F2F2)
-  static let accent = Color.dynamic(light: 0x3552E0, dark: 0x5B76FA)
+
+  /// The brand's blue accent. Fixed in both appearances — like `iconBlue`,
+  /// it's part of the brand, not the theme (previously a dynamic
+  /// light/dark ramp; unified to one fixed value across the whole app).
+  static let accent = Color(hex: 0x036AAA)
 
   /// Brand blue behind the app icon and splash. Fixed in both appearances —
   /// it is part of the mark, not the theme.
@@ -37,11 +41,6 @@ enum AtlasColor {
 
   /// Rules in the design are 2pt at 40% of the text colour.
   static let divider = text.opacity(0.4)
-
-  /// Selected-tab colour in the tab bar. Deliberately its own token rather
-  /// than reusing `accent` — a specific brand blue for this one spot, fixed
-  /// in both appearances.
-  static let tabBarActive = Color(hex: 0x036AAA)
 
   // MARK: - Accent ramp
 
