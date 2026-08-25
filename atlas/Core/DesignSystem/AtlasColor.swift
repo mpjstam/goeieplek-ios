@@ -20,8 +20,28 @@ enum AtlasColor {
   /// it is part of the mark, not the theme.
   static let iconBlue = Color(hex: 0x009DFF)
 
+  /// The brand's rainbow ring, transcribed from the design's exact CSS
+  /// `conic-gradient` (blue → purple → red-orange → yellow → green → cyan →
+  /// blue) — same stops used by `AtlasMark`'s ring in `Splash.svg`/`home.svg`.
+  /// Fixed in both appearances, like `iconBlue` — it's part of the mark, not
+  /// the theme.
+  static let rainbowRing = Gradient(stops: [
+    .init(color: Color(hex: 0x009DFF), location: 0.0),
+    .init(color: Color(hex: 0x9D51A6), location: 0.174),
+    .init(color: Color(hex: 0xF34213), location: 0.389),
+    .init(color: Color(hex: 0xFFF001), location: 0.586),
+    .init(color: Color(hex: 0xB1D075), location: 0.765),
+    .init(color: Color(hex: 0x00B0E9), location: 0.883),
+    .init(color: Color(hex: 0x009DFF), location: 1.0),
+  ])
+
   /// Rules in the design are 2pt at 40% of the text colour.
   static let divider = text.opacity(0.4)
+
+  /// Selected-tab colour in the tab bar. Deliberately its own token rather
+  /// than reusing `accent` — a specific brand blue for this one spot, fixed
+  /// in both appearances.
+  static let tabBarActive = Color(hex: 0x036AAA)
 
   // MARK: - Accent ramp
 

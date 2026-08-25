@@ -186,6 +186,22 @@
         }
       }
     },
+    "Begin een collectie van de plekken die iets voor je betekenen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a collection of the places that mean something to you."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin een collectie van de plekken die iets voor je betekenen."
+          }
+        }
+      }
+    },
     "Bepaalt meteen de kleur van het label.": {
       "localizations": {
         "en": {
@@ -726,6 +742,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elke categorie krijgt automatisch een eigen kleur. Beheren doe je via het label-icoon op de Collecties-pagina."
+          }
+        }
+      }
+    },
+    "Elke plek heeft een verhaal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every place has a story."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke plek heeft een verhaal."
           }
         }
       }
@@ -1322,18 +1354,18 @@
         }
       }
     },
-    "Maak er een aan om plekken te verzamelen": {
+    "Maak je eerste collectie": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create one to start collecting places"
+            "value": "Create your first collection"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maak er een aan om plekken te verzamelen"
+            "value": "Maak je eerste collectie"
           }
         }
       }
@@ -1478,22 +1510,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen collectie?"
-          }
-        }
-      }
-    },
-    "Nog geen collecties": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No collections yet"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nog geen collecties"
           }
         }
       }

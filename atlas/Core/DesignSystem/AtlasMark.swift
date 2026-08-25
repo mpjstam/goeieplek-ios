@@ -73,7 +73,7 @@ struct AtlasMark: View {
     ring.addCurve(to: point(202.525, 313), control1: point(216.766, 312.636), control2: point(210.062, 313))
     ring.closeSubpath()
 
-    context.fill(ring, with: .conicGradient(Self.ringGradient, center: point(202.5, 300.1), angle: .degrees(0)))
+    context.fill(ring, with: .conicGradient(AtlasColor.rainbowRing, center: point(202.5, 300.1), angle: .degrees(0)))
 
     var heart = Path()
     heart.move(to: point(221.336, 215))
@@ -160,7 +160,7 @@ struct AtlasMark: View {
     ring.addCurve(to: point(58.2038, 146), control1: point(62.4599, 145.819), control2: point(60.4564, 146))
     ring.closeSubpath()
 
-    context.fill(ring, with: .conicGradient(Self.ringGradient, center: point(58.2, 139.6), angle: .degrees(0)))
+    context.fill(ring, with: .conicGradient(AtlasColor.rainbowRing, center: point(58.2, 139.6), angle: .degrees(0)))
 
     var heartFill = Path()
     heartFill.move(to: point(63.5363, 115.341))
@@ -264,17 +264,4 @@ struct AtlasMark: View {
 
     context.fill(heartOutline, with: .color(Color(hex: 0x11A4FF)), style: FillStyle(eoFill: true))
   }
-
-  /// The ring's conic-gradient stops, transcribed from the design's exact CSS
-  /// `conic-gradient` (blue → purple → red-orange → yellow → green → cyan → blue).
-  /// Identical in both `Splash.svg` and `home.svg`.
-  private static let ringGradient = Gradient(stops: [
-    .init(color: Color(hex: 0x009DFF), location: 0.0),
-    .init(color: Color(hex: 0x9D51A6), location: 0.174),
-    .init(color: Color(hex: 0xF34213), location: 0.389),
-    .init(color: Color(hex: 0xFFF001), location: 0.586),
-    .init(color: Color(hex: 0xB1D075), location: 0.765),
-    .init(color: Color(hex: 0x00B0E9), location: 0.883),
-    .init(color: Color(hex: 0x009DFF), location: 1.0),
-  ])
 }

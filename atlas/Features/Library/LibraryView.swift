@@ -284,17 +284,37 @@ struct LibraryView: View {
   }
 
   private var emptyState: some View {
-    VStack(spacing: AtlasSpacing.m) {
-      Image(systemName: "mappin.circle")
-        .font(.system(size: 44))
-        .foregroundStyle(AtlasColor.neutral400)
-      Text("Nog geen collecties")
-        .font(AtlasFont.rowTitle)
-        .foregroundStyle(AtlasColor.text)
-      Text("Maak er een aan om plekken te verzamelen")
-        .font(AtlasFont.body)
-        .foregroundStyle(AtlasColor.textSecondary)
+    VStack(spacing: AtlasSpacing.xl) {
+      VStack(spacing: AtlasSpacing.s) {
+        Text("Elke plek heeft een verhaal.")
+          .font(AtlasFont.rowTitle)
+          .foregroundStyle(AtlasColor.text)
+          .multilineTextAlignment(.center)
+        Text("Begin een collectie van de plekken die iets voor je betekenen.")
+          .font(AtlasFont.body)
+          .foregroundStyle(AtlasColor.textSecondary)
+          .multilineTextAlignment(.center)
+      }
+
+      Button {
+        showingNewCollection = true
+      } label: {
+        Text("Maak je eerste collectie")
+          .font(AtlasFont.action)
+          .foregroundStyle(.white)
+          .padding(.horizontal, AtlasSpacing.xl)
+          .padding(.vertical, AtlasSpacing.m)
+          .background(AtlasColor.tabBarActive, in: Capsule())
+          .overlay(
+            Capsule().strokeBorder(
+              AngularGradient(gradient: AtlasColor.rainbowRing, center: .center),
+              lineWidth: 2
+            )
+          )
+      }
+      .buttonStyle(.plain)
     }
+    .padding(.horizontal, AtlasSpacing.xl)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
