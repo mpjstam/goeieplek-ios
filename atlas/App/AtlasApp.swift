@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import CoreData
 
 @main
 struct AtlasApp: App {
@@ -35,8 +36,23 @@ struct AtlasApp: App {
 
     let categoriesRepository = CategoriesRepository(modelContext: modelContainer.mainContext)
     try? categoriesRepository.seedDefaultsIfNeeded()
+    try? categoriesRepository.deduplicateByNameIfNeeded()
 
     let collectionsRepository = CollectionsRepository(modelContext: modelContainer.mainContext)
     try? collectionsRepository.backfillSortOrderIfNeeded()
+
+    // CloudKit's initial import happens asynchronously and can land well after
+    // the seeding/dedup pass above already ran, so a fresh install can still
+    // pick up duplicate defaults moments after launch. Re-running the cheap
+    // dedup pass on every remote-change notification self-heals that within
+    // the same session instead of requiring a relaunch.
+    NotificationCenter.default.addObserver(
+      forName: .NSPersistentStoreRemoteChange,
+      object: nil,
+      queue: .main
+    ) { [modelContainer] _ in
+      let repository = CategoriesRepository(modelContext: modelContainer.mainContext)
+      try? repository.deduplicateByNameIfNeeded()
+    }
   }
 }

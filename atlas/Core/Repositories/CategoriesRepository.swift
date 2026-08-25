@@ -51,6 +51,32 @@ class CategoriesRepository {
     "other": "overig",
   ]
 
+  /// Merges categories that share a name (case-insensitively), keeping the one
+  /// with the lowest `sortOrder` and deleting the rest.
+  ///
+  /// `seedDefaultsIfNeeded()` runs synchronously at launch, before CloudKit's
+  /// async initial import has a chance to complete — so a fresh install can see
+  /// an empty local table, seed six defaults with fresh random `id`s, and then
+  /// have CloudKit merge in another six of the same names moments later (each
+  /// its own record, since `@Attribute(.unique)` isn't supported under
+  /// CloudKit). Safe to call anytime: `Place.category` matches by name string,
+  /// not a relationship to a specific `Category` row, so no place is affected
+  /// by which duplicate survives.
+  func deduplicateByNameIfNeeded() throws {
+    let categories = try fetchCategories()
+    let groups = Dictionary(grouping: categories) { $0.name.lowercased() }
+    var didChange = false
+    for group in groups.values where group.count > 1 {
+      for duplicate in group.sorted(by: { $0.sortOrder < $1.sortOrder }).dropFirst() {
+        modelContext.delete(duplicate)
+        didChange = true
+      }
+    }
+    if didChange {
+      try modelContext.save()
+    }
+  }
+
   private func migrateLegacyEnglishNames(in categories: [Category]) throws {
     var didChange = false
     for category in categories {
