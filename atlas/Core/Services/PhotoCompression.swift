@@ -5,7 +5,12 @@ import UIKit
 /// Nothing in the app ever displays a photo larger than 190pt tall
 /// (`PlaceDetailView`), so a full-resolution original (routinely several MB
 /// on a modern iPhone) buys nothing but slower syncs and more storage.
-enum PhotoCompression {
+///
+/// `nonisolated` because callers run this inside `Task.detached` to keep the
+/// decode/downscale off the main actor — without it, the project's
+/// `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` setting would implicitly tie
+/// every member to the main actor and defeat that.
+nonisolated enum PhotoCompression {
   /// Comfortably larger than any on-screen use, including a 3x Retina
   /// display at the app's largest photo size — not tuned to today's exact
   /// layout so it doesn't need revisiting if a screen grows later.

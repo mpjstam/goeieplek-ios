@@ -51,8 +51,14 @@ struct AtlasApp: App {
       object: nil,
       queue: .main
     ) { [modelContainer] _ in
-      let repository = CategoriesRepository(modelContext: modelContainer.mainContext)
-      try? repository.deduplicateByNameIfNeeded()
+      // The closure itself is `@Sendable` regardless of `queue: .main`, so the
+      // compiler can't statically treat it as main-actor-isolated — hop
+      // explicitly to reach `mainContext`, which the runtime queue already
+      // guarantees is safe.
+      Task { @MainActor in
+        let repository = CategoriesRepository(modelContext: modelContainer.mainContext)
+        try? repository.deduplicateByNameIfNeeded()
+      }
     }
   }
 }
