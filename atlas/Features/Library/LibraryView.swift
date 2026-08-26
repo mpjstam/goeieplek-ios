@@ -54,21 +54,6 @@ struct LibraryView: View {
         HelpView()
       }
       .sheet(isPresented: $showingNewCollection) { newCollectionSheet }
-      .confirmationDialog(
-        deletionMessage,
-        isPresented: deletionBinding,
-        titleVisibility: .visible
-      ) {
-        Button("Verwijder", role: .destructive) {
-          if let collection = collectionPendingDeletion {
-            viewModel?.deleteCollection(collection)
-          }
-          collectionPendingDeletion = nil
-        }
-        Button("Annuleer", role: .cancel) {
-          collectionPendingDeletion = nil
-        }
-      }
       .fileImporter(isPresented: $showingImporter, allowedContentTypes: [.json]) { result in
         switch result {
         case .success(let url):
@@ -188,24 +173,16 @@ struct LibraryView: View {
   private func collectionsList(_ collections: [Collection]) -> some View {
     List {
       ForEach(collections) { collection in
-        Button {
-          navigationPath.append(.collection(collection))
-        } label: {
-          collectionRow(collection)
-        }
-        .buttonStyle(.plain)
-        .disabled(isEditingCollections)
+        CollectionRow(
+          collection: collection,
+          coverImage: viewModel?.coverImage(for: collection),
+          isEditingCollections: isEditingCollections,
+          onTap: { navigationPath.append(.collection(collection)) },
+          onSwipeDelete: { collectionPendingDeletion = collection }
+        )
         .listRowInsets(EdgeInsets())
         .listRowSeparator(.hidden)
         .listRowBackground(AtlasColor.background)
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-          Button(role: .destructive) {
-            collectionPendingDeletion = collection
-          } label: {
-            Label("Verwijder", systemImage: "trash")
-          }
-          .accessibilityLabel("Verwijder \(collection.name)")
-        }
       }
       .onMove { offsets, destination in
         viewModel?.moveCollections(fromOffsets: offsets, toOffset: destination)
@@ -219,68 +196,51 @@ struct LibraryView: View {
     .scrollContentBackground(.hidden)
     .environment(\.defaultMinListRowHeight, 0)
     .environment(\.editMode, .constant(isEditingCollections ? .active : .inactive))
-  }
-
-  private func collectionRow(_ collection: Collection) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      HStack(alignment: .top, spacing: AtlasSpacing.m) {
-        if let image = viewModel?.coverImage(for: collection) {
-          Image(uiImage: image)
-            .resizable()
-            .scaledToFill()
-            .frame(width: AtlasSpacing.thumbnail, height: AtlasSpacing.thumbnail)
-            .clipped()
-            .accessibilityHidden(true)
+    // A single, top-level dialog rather than one anchored per-row. Per-row
+    // anchoring (tried first, so the iPad popover's callout arrow would
+    // point at the actual row instead of a screen edge) turned out to
+    // trigger a confirmed SwiftUI bug on this SDK: combined with
+    // `swipeActions`, the dialog would force-dismiss itself with neither
+    // button ever tapped, and the List would sometimes misrender an
+    // unrelated row as removed (no data was ever actually deleted — this
+    // was purely a rendering bug, but a bad one). This top-level dialog
+    // doesn't point at the specific row on iPad, but it's the version that
+    // reliably works.
+    .confirmationDialog(
+      collectionPendingDeletion.map { Self.deletionMessage(for: $0) } ?? "",
+      isPresented: Binding(
+        get: { collectionPendingDeletion != nil },
+        set: { if !$0 { collectionPendingDeletion = nil } }
+      ),
+      titleVisibility: .visible
+    ) {
+      Button("Verwijder", role: .destructive) {
+        if let collection = collectionPendingDeletion {
+          viewModel?.deleteCollection(collection)
         }
-
-        VStack(alignment: .leading, spacing: 6) {
-          Text(collection.name)
-            .font(AtlasFont.collectionRow)
-            .foregroundStyle(AtlasColor.text)
-
-          if !collection.notes.isEmpty {
-            Text(collection.notes)
-              .font(AtlasFont.body)
-              .foregroundStyle(AtlasColor.textSecondary)
-              .multilineTextAlignment(.leading)
-          }
-
-          AtlasTag(text: placeCount(collection.places?.count ?? 0), style: .outline)
-            .padding(.top, 2)
-        }
+        collectionPendingDeletion = nil
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.horizontal, AtlasSpacing.screenHorizontal)
-      .padding(.vertical, 18)
-
-      AtlasDivider()
+      Button("Annuleer", role: .cancel) {
+        collectionPendingDeletion = nil
+      }
     }
-    .contentShape(Rectangle())
   }
 
   // MARK: - Deletion
 
-  private var deletionBinding: Binding<Bool> {
-    Binding(
-      get: { collectionPendingDeletion != nil },
-      set: { if !$0 { collectionPendingDeletion = nil } }
-    )
+  /// `AtlasTag` takes a plain `String`, so this can't use `Text`'s automatic grammar
+  /// agreement (`^[…](inflect:)`) — the pluralisation instead comes from marking this
+  /// extracted string "Vary by Plural" in `Localizable.xcstrings`.
+  fileprivate static func placeCount(_ count: Int) -> String {
+    String(localized: "\(count) plekken")
   }
 
-  private var deletionMessage: String {
-    guard let collection = collectionPendingDeletion else { return "" }
+  fileprivate static func deletionMessage(for collection: Collection) -> String {
     let count = collection.places?.count ?? 0
     if count == 0 {
       return String(localized: "“\(collection.name)” verwijderen?")
     }
     return String(localized: "“\(collection.name)” en de \(placeCount(count)) erin verwijderen? Dit kan niet ongedaan gemaakt worden.")
-  }
-
-  /// `AtlasTag` takes a plain `String`, so this can't use `Text`'s automatic grammar
-  /// agreement (`^[…](inflect:)`) — the pluralisation instead comes from marking this
-  /// extracted string "Vary by Plural" in `Localizable.xcstrings`.
-  private func placeCount(_ count: Int) -> String {
-    String(localized: "\(count) plekken")
   }
 
   private var emptyState: some View {
@@ -378,5 +338,71 @@ struct LibraryView: View {
         }
       }
     }
+  }
+}
+
+/// One row in the collections list, as its own view purely for code
+/// organization. The delete confirmation itself is *not* owned here — it's a
+/// single, shared dialog at the `List` level (see `collectionsList`). A
+/// per-row `confirmationDialog` triggered from this row's `swipeActions` was
+/// tried and reverted: it hit a confirmed SwiftUI bug on this SDK where the
+/// dialog force-dismisses itself (neither button tapped) and the List can
+/// misrender an unrelated row as removed.
+private struct CollectionRow: View {
+  let collection: Collection
+  let coverImage: UIImage?
+  let isEditingCollections: Bool
+  let onTap: () -> Void
+  let onSwipeDelete: () -> Void
+
+  var body: some View {
+    Button(action: onTap) {
+      content
+    }
+    .buttonStyle(.plain)
+    .disabled(isEditingCollections)
+    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+      Button(role: .destructive, action: onSwipeDelete) {
+        Label("Verwijder", systemImage: "trash")
+      }
+      .accessibilityLabel("Verwijder \(collection.name)")
+    }
+  }
+
+  private var content: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      HStack(alignment: .top, spacing: AtlasSpacing.m) {
+        if let coverImage {
+          Image(uiImage: coverImage)
+            .resizable()
+            .scaledToFill()
+            .frame(width: AtlasSpacing.thumbnail, height: AtlasSpacing.thumbnail)
+            .clipped()
+            .accessibilityHidden(true)
+        }
+
+        VStack(alignment: .leading, spacing: 6) {
+          Text(collection.name)
+            .font(AtlasFont.collectionRow)
+            .foregroundStyle(AtlasColor.text)
+
+          if !collection.notes.isEmpty {
+            Text(collection.notes)
+              .font(AtlasFont.body)
+              .foregroundStyle(AtlasColor.textSecondary)
+              .multilineTextAlignment(.leading)
+          }
+
+          AtlasTag(text: LibraryView.placeCount(collection.places?.count ?? 0), style: .outline)
+            .padding(.top, 2)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(.horizontal, AtlasSpacing.screenHorizontal)
+      .padding(.vertical, 18)
+
+      AtlasDivider()
+    }
+    .contentShape(Rectangle())
   }
 }

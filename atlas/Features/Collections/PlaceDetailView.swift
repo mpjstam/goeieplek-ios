@@ -81,14 +81,18 @@ struct PlaceDetailView: View {
         }
         .tint(.red)
         .accessibilityLabel("Plek verwijderen")
+        // Anchored to this specific button rather than the whole screen — on
+        // iPad, `confirmationDialog` presents as a popover, and without a
+        // real anchor here the callout arrow pointed at the top of the
+        // screen instead of the button that triggered it.
+        .confirmationDialog("Plek verwijderen", isPresented: $showingDeleteConfirm) {
+          Button("Verwijder", role: .destructive, action: deletePlace)
+        } message: {
+          Text("Weet je zeker dat je deze plek wilt verwijderen? Dit kan niet ongedaan gemaakt worden.")
+        }
       }
     }
     .tint(AtlasColor.accent)
-    .confirmationDialog("Plek verwijderen", isPresented: $showingDeleteConfirm) {
-      Button("Verwijder", role: .destructive, action: deletePlace)
-    } message: {
-      Text("Weet je zeker dat je deze plek wilt verwijderen? Dit kan niet ongedaan gemaakt worden.")
-    }
     .sheet(isPresented: $showingEdit) { editSheet }
     .onAppear {
       position = .region(
