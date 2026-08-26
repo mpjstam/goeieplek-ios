@@ -375,7 +375,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = atlas/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Atlas uses your location so you can quickly save the place you are currently at.";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Dearplace uses your location so you can quickly save the place you are currently at.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -423,7 +424,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = atlas/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Dearplace;
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Atlas uses your location so you can quickly save the place you are currently at.";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Dearplace uses your location so you can quickly save the place you are currently at.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
