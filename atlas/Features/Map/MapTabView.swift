@@ -8,7 +8,7 @@ struct MapTabView: View {
   @Environment(MapFocusRequest.self) private var mapFocus
   @State private var viewModel: MapViewModel?
   @State private var navigationPath: [NavigationDestination] = []
-  @State private var position: MapCameraPosition = .automatic
+  @State private var pendingRegion: MKCoordinateRegion?
   @State private var selectedPlaceID: String?
 
   var body: some View {
@@ -63,24 +63,19 @@ struct MapTabView: View {
     guard let place = mapFocus.place else { return }
     navigationPath = []
     viewModel?.selectedCategory = nil
-    position = .region(
-      MKCoordinateRegion(
-        center: place.coordinate,
-        span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-      )
+    pendingRegion = MKCoordinateRegion(
+      center: place.coordinate,
+      span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
     )
     mapFocus.place = nil
   }
 
   private func map(_ viewModel: MapViewModel) -> some View {
-    Map(position: $position, selection: $selectedPlaceID) {
-      ForEach(viewModel.visiblePlaces) { place in
-        Marker(place.name, coordinate: place.coordinate)
-          .tint(AtlasColor.categoryTagColors(for: place.category).foreground)
-          .tag(place.id)
-      }
-    }
-    .mapStyle(.standard)
+    AtlasMapView(
+      places: viewModel.visiblePlaces,
+      selectedPlaceID: $selectedPlaceID,
+      pendingRegion: $pendingRegion
+    )
     .onChange(of: selectedPlaceID) { _, id in
       guard let id, let place = viewModel.visiblePlaces.first(where: { $0.id == id }) else { return }
       navigationPath.append(.place(place))

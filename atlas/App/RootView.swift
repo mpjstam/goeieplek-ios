@@ -29,6 +29,11 @@ struct RootView: View {
         }
       }
       .tint(AtlasColor.accent)
+      // Keeps the bar fully expanded regardless of a tab's scroll content —
+      // this app has no scrollable content that should ever shrink it. Not
+      // the fix for the Map-tab font regression (see AtlasMapView.swift for
+      // that); kept as a deliberate, harmless choice on top of it.
+      .tabBarMinimizeBehavior(.never)
 
       if showSplash {
         SplashView()
