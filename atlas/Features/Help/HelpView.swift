@@ -31,6 +31,8 @@ struct HelpView: View {
             mapSection
             AtlasDivider()
             backupSection
+            AtlasDivider()
+            privacySection
           }
         }
       }
@@ -107,6 +109,14 @@ struct HelpView: View {
     section(title: "Back-up, herstel & delen") {
       point("Hele bibliotheek", "Collecties → + → Back-up van alle collecties… Terugzetten via + → Importeer….")
       point("Eén collectie delen", "Deel-icoon op de collectiepagina: als tekst (leesbare lijst met Maps-links) of als Dearplace-bestand (volledig herimporteerbaar, met foto's).")
+    }
+  }
+
+  private var privacySection: some View {
+    section(title: "Privacy") {
+      Link("Bekijk het privacybeleid", destination: URL(string: "https://dearplace.eu/privacy")!)
+        .font(AtlasFont.action)
+        .foregroundStyle(AtlasColor.accent)
     }
   }
 
