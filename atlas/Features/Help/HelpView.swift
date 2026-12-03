@@ -114,7 +114,7 @@ struct HelpView: View {
 
   private var privacySection: some View {
     section(title: "Privacy") {
-      Link("Bekijk het privacybeleid", destination: URL(string: "https://dearplace.eu/privacy")!)
+      Link("Bekijk het privacybeleid", destination: URL(string: "https://dearplace.eu/privacy.html")!)
         .font(AtlasFont.action)
         .foregroundStyle(AtlasColor.accent)
     }
