@@ -11,10 +11,14 @@ import UIKit
 struct PlacePhotoPicker: View {
   @Binding var photoDatas: [Data]
   @State private var selectedItems: [PhotosPickerItem] = []
+  @State private var processingTotal: Int = 0
+  @State private var processingDone: Int = 0
 
   private var remainingSlots: Int {
     Photo.maxPerPlace - photoDatas.count
   }
+
+  private var isProcessing: Bool { processingTotal > 0 }
 
   var body: some View {
     AtlasFormField(label: label) {
@@ -24,7 +28,9 @@ struct PlacePhotoPicker: View {
             thumbnail(data, index: index)
           }
 
-          if remainingSlots > 0 {
+          if isProcessing {
+            processingTile
+          } else if remainingSlots > 0 {
             PhotosPicker(
               selection: $selectedItems,
               maxSelectionCount: remainingSlots,
@@ -40,6 +46,8 @@ struct PlacePhotoPicker: View {
     }
     .onChange(of: selectedItems) { _, newItems in
       guard !newItems.isEmpty else { return }
+      processingTotal = newItems.count
+      processingDone = 0
       Task {
         var loaded: [Data] = []
         for item in newItems {
@@ -47,9 +55,11 @@ struct PlacePhotoPicker: View {
             let compressed = await Task.detached { PhotoCompression.downscaledJPEG(from: data) }.value
             loaded.append(compressed)
           }
+          processingDone += 1
         }
         photoDatas.append(contentsOf: loaded.prefix(remainingSlots))
         selectedItems = []
+        processingTotal = 0
       }
     }
   }
@@ -96,5 +106,22 @@ struct PlacePhotoPicker: View {
     }
     .frame(width: 100, height: 100)
     .overlay(Rectangle().strokeBorder(AtlasColor.divider, lineWidth: 1))
+  }
+
+  private var processingTile: some View {
+    ZStack {
+      AtlasColor.surface
+      VStack(spacing: 8) {
+        ProgressView(value: Double(processingDone), total: Double(processingTotal))
+          .progressViewStyle(.linear)
+          .frame(width: 64)
+        Text("\(processingDone)/\(processingTotal)")
+          .font(AtlasFont.caption)
+          .foregroundStyle(AtlasColor.textSecondary)
+      }
+    }
+    .frame(width: 100, height: 100)
+    .overlay(Rectangle().strokeBorder(AtlasColor.divider, lineWidth: 1))
+    .accessibilityLabel("Foto's worden verwerkt")
   }
 }

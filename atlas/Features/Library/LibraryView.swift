@@ -195,32 +195,33 @@ struct LibraryView: View {
     .scrollContentBackground(.hidden)
     .environment(\.defaultMinListRowHeight, 0)
     .environment(\.editMode, .constant(isEditingCollections ? .active : .inactive))
-    // A single, top-level dialog rather than one anchored per-row. Per-row
-    // anchoring (tried first, so the iPad popover's callout arrow would
-    // point at the actual row instead of a screen edge) turned out to
-    // trigger a confirmed SwiftUI bug on this SDK: combined with
-    // `swipeActions`, the dialog would force-dismiss itself with neither
-    // button ever tapped, and the List would sometimes misrender an
-    // unrelated row as removed (no data was ever actually deleted — this
-    // was purely a rendering bug, but a bad one). This top-level dialog
-    // doesn't point at the specific row on iPad, but it's the version that
-    // reliably works.
-    .confirmationDialog(
-      collectionPendingDeletion.map { Self.deletionMessage(for: $0) } ?? "",
+    // A custom bottom sheet rather than `confirmationDialog`. iOS 26 renders
+    // `confirmationDialog` as a popover with a callout arrow (a platform
+    // change — it used to always be a plain bottom sheet on iPhone), and
+    // `.presentationCompactAdaptation(.sheet)` doesn't override that for
+    // confirmationDialog specifically. Since this one is anchored to the
+    // whole list rather than a specific row (see the big comment on
+    // `CollectionRow` for why), that arrow pointed at an arbitrary edge —
+    // recreating the classic action-sheet look ourselves sidesteps the
+    // arrow entirely instead of fighting to aim it.
+    .sheet(
       isPresented: Binding(
         get: { collectionPendingDeletion != nil },
         set: { if !$0 { collectionPendingDeletion = nil } }
-      ),
-      titleVisibility: .visible
+      )
     ) {
-      Button("Verwijder", role: .destructive) {
-        if let collection = collectionPendingDeletion {
-          viewModel?.deleteCollection(collection)
-        }
-        collectionPendingDeletion = nil
-      }
-      Button("Annuleer", role: .cancel) {
-        collectionPendingDeletion = nil
+      if let collection = collectionPendingDeletion {
+        DeleteConfirmationSheet(
+          message: Self.deletionMessage(for: collection),
+          onDelete: {
+            viewModel?.deleteCollection(collection)
+            collectionPendingDeletion = nil
+          },
+          onCancel: { collectionPendingDeletion = nil }
+        )
+        .presentationDetents([.height(180)])
+        .presentationDragIndicator(.hidden)
+        .presentationBackground(.clear)
       }
     }
   }
@@ -403,5 +404,47 @@ private struct CollectionRow: View {
       AtlasDivider()
     }
     .contentShape(Rectangle())
+  }
+}
+
+/// A hand-rolled recreation of the classic iOS action sheet — message +
+/// destructive action grouped in one rounded card, Cancel as its own card
+/// below — presented as a small bottom sheet instead of `confirmationDialog`.
+/// No arrow, no anchor to aim: it always just sits at the bottom.
+private struct DeleteConfirmationSheet: View {
+  let message: String
+  let onDelete: () -> Void
+  let onCancel: () -> Void
+
+  var body: some View {
+    VStack(spacing: 8) {
+      VStack(spacing: 0) {
+        Text(message)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+          .multilineTextAlignment(.center)
+          .padding(.horizontal, 16)
+          .padding(.vertical, 14)
+
+        Divider()
+
+        Button(role: .destructive, action: onDelete) {
+          Text("Verwijder")
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+        }
+      }
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+
+      Button(action: onCancel) {
+        Text("Annuleer")
+          .fontWeight(.semibold)
+          .frame(maxWidth: .infinity)
+          .padding(.vertical, 14)
+      }
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+    }
+    .padding(.horizontal, 8)
+    .padding(.top, 8)
   }
 }
