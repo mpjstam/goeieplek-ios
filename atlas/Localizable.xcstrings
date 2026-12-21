@@ -951,7 +951,14 @@
       }
     },
     "Foto's worden verwerkt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processing photos"
+          }
+        }
+      }
     },
     "Gebruik huidige locatie" : {
       "localizations" : {
