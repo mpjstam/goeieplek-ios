@@ -365,6 +365,8 @@ private struct CollectionRow: View {
       Button(role: .destructive, action: onSwipeDelete) {
         Label("Verwijder", systemImage: "trash")
       }
+      // Otherwise it inherits the app's blue tint, despite the destructive role.
+      .tint(.red)
       .accessibilityLabel("Verwijder \(collection.name)")
     }
   }
