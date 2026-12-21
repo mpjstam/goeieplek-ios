@@ -78,9 +78,6 @@ enum AtlasColor {
   /// Micro-labels such as LATITUDE / SAVED / CATEGORY.
   static let textTertiary = neutral600
 
-  /// Unselected tab items.
-  static let textInactive = neutral500
-
   // MARK: - Category tag hues
 
   /// Background/foreground tint pairs for category tags, cycling through the

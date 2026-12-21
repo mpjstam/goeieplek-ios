@@ -24,10 +24,13 @@ enum AtlasAppearance {
     for item in [appearance.stackedLayoutAppearance,
                  appearance.inlineLayoutAppearance,
                  appearance.compactInlineLayoutAppearance] {
-      item.normal.iconColor = UIColor(AtlasColor.textInactive)
+      // iOS 26 normally draws unselected items in the label colour and ignores
+      // this one, but applies it to the icons after a light/dark switch behind
+      // an open sheet — so the two have to match.
+      item.normal.iconColor = UIColor(AtlasColor.text)
       item.normal.titleTextAttributes = [
         .font: label,
-        .foregroundColor: UIColor(AtlasColor.textInactive),
+        .foregroundColor: UIColor(AtlasColor.text),
         .kern: 0.4
       ]
       item.selected.iconColor = UIColor(AtlasColor.accent)
