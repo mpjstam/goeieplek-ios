@@ -15,18 +15,22 @@ enum AtlasColor {
   static let surface = Color.dynamic(light: 0xEAE9E9, dark: 0x1F1E1D)
   static let text = Color.dynamic(light: 0x201E1D, dark: 0xF3F2F2)
 
-  /// The brand's blue accent. Fixed in both appearances — like `iconBlue`,
-  /// it's part of the brand, not the theme (previously a dynamic
-  /// light/dark ramp; unified to one fixed value across the whole app).
-  static let accent = Color(hex: 0x036AAA)
+  /// The brand's blue accent — one blue across the whole app, lightened in dark
+  /// mode, where the original is too low-contrast for small text. Text placed on
+  /// top of it should use `background`, not white, so it flips dark with it.
+  static let accent = Color.dynamic(light: 0x036AAA, dark: 0x45B0F5)
 
   /// Brand blue behind the app icon and splash. Fixed in both appearances —
   /// it is part of the mark, not the theme.
   static let iconBlue = Color(hex: 0x009DFF)
 
+  /// The "Dearplace" wordmark's blue, from the design's `logotype.svg`.
+  /// Lighter in dark mode, where the original is too low-contrast to read well.
+  static let wordmark = Color.dynamic(light: 0x0873B5, dark: 0x45B0F5)
+
   /// The brand's rainbow ring, transcribed from the design's exact CSS
   /// `conic-gradient` (blue → purple → red-orange → yellow → green → cyan →
-  /// blue) — same stops used by `AtlasMark`'s ring in `Splash.svg`/`home.svg`.
+  /// blue) — same stops as the ring in the logo (`logotype.svg`).
   /// Fixed in both appearances, like `iconBlue` — it's part of the mark, not
   /// the theme.
   static let rainbowRing = Gradient(stops: [

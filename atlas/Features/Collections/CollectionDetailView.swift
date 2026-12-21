@@ -157,7 +157,7 @@ struct CollectionDetailView: View {
       } label: {
         Text("Voeg een plek toe")
           .font(AtlasFont.action)
-          .foregroundStyle(.white)
+          .foregroundStyle(AtlasColor.background)
           .padding(.horizontal, AtlasSpacing.xl)
           .padding(.vertical, AtlasSpacing.m)
           .background(AtlasColor.accent, in: Capsule())

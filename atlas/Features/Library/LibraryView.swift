@@ -135,12 +135,11 @@ struct LibraryView: View {
       .foregroundStyle(AtlasColor.text)
 
       HStack(spacing: 10) {
-        AtlasMark(style: .icon)
-          .frame(width: 28, height: 28)
+        Image("LogoMark")
           .accessibilityHidden(true)
         Text("Dearplace")
           .font(AtlasFont.wordmark)
-          .foregroundStyle(AtlasColor.text)
+          .foregroundStyle(AtlasColor.wordmark)
       }
     }
     .padding(.horizontal, AtlasSpacing.screenHorizontal)
@@ -261,7 +260,7 @@ struct LibraryView: View {
       } label: {
         Text("Maak je eerste collectie")
           .font(AtlasFont.action)
-          .foregroundStyle(.white)
+          .foregroundStyle(AtlasColor.background)
           .padding(.horizontal, AtlasSpacing.xl)
           .padding(.vertical, AtlasSpacing.m)
           .background(AtlasColor.accent, in: Capsule())
